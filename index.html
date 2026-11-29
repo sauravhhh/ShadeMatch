@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shade Match — A Beauty Colour Companion</title>
+<meta name="description" content="Lipstick shade suggestions, blush and eyeshadow combinations, outfit colour matching. Save your favourite palettes.">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#FAFAF8">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#FAFAF8;--card:#fff;--ink:#1A1A1A;--muted:#6E6A66;--line:#E8E5E0;--accent:#1A1A1A;--soft:#F1EEEA;--rose:#B08A7A}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+header{max-width:960px;margin:0 auto;padding:28px 20px 8px;display:flex;justify-content:space-between;align-items:flex-start}
+.logo{font-size:22px;font-weight:700;letter-spacing:-.02em}
+.logo span{display:block;font-size:12px;font-weight:500;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-top:3px}
+nav{display:flex;gap:18px;font-size:13px;color:var(--muted);padding-top:6px}
+nav a{text-decoration:none} nav a:hover{color:var(--ink)}
+.hero{max-width:960px;margin:0 auto;padding:28px 20px 10px}
+.hero h1{font-size:clamp(32px,6vw,52px);line-height:1.05;letter-spacing:-.03em;font-weight:700;max-width:640px}
+.hero p{color:var(--muted);font-size:16px;max-width:560px;margin-top:14px}
+.hero .meta{margin-top:18px;display:flex;gap:8px;flex-wrap:wrap}
+.pill{font-size:12px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 12px;color:#444}
+main{max-width:960px;margin:0 auto;padding:10px 20px 80px}
+section{margin-top:36px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+h2{font-size:20px;letter-spacing:-.02em;margin-bottom:6px}
+.sub{color:var(--muted);font-size:14px;margin-bottom:18px}
+label{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:block;margin:16px 0 8px}
+label:first-child{margin-top:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 15px;font-size:14px;cursor:pointer}
+.chip.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn{background:var(--ink);color:#fff;border:0;border-radius:999px;padding:12px 20px;font-size:14px;font-weight:600;cursor:pointer;margin-top:20px}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.small{padding:8px 14px;font-size:13px;margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.swatch-card{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;text-align:left;cursor:pointer;padding:0}
+.swatch{height:88px;position:relative}
+.swatch-card .body{padding:12px}
+.swatch-card .name{font-size:14px;font-weight:600;line-height:1.3}
+.swatch-card .detail{font-size:12px;color:var(--muted);margin-top:3px}
+.swatch-card .hex{font-size:12px;color:var(--muted);font-family:ui-monospace,Menlo,monospace;margin-top:6px}
+.save{position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(255,255,255,.92);font-size:15px;cursor:pointer;line-height:1}
+.combo{border:1px solid var(--line);border-radius:14px;padding:16px;background:#fff}
+.combo h3{font-size:15px;margin-bottom:4px}
+.combo p{font-size:13px;color:var(--muted);margin-bottom:12px}
+.dots{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.dot{width:36px;height:36px;border-radius:50%;border:1px solid rgba(0,0,0,.08)}
+.dot.lg{width:44px;height:44px}
+.combo .row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px}
+.tag{font-size:11px;background:var(--soft);border-radius:999px;padding:4px 8px;color:#555}
+.outfit{display:flex;gap:10px;flex-wrap:wrap}
+.outfit-item{flex:1;min-width:110px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.outfit-item .sw{height:64px}
+.outfit-item div{padding:10px;font-size:13px;font-weight:600}
+.outfit-item small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.saved-item{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff;margin-bottom:10px}
+.saved-item .dots{flex:1}
+.saved-item b{font-size:14px}
+.saved-item span{font-size:12px;color:var(--muted);display:block}
+.empty{color:var(--muted);font-size:14px;padding:8px 0}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tab{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-size:13px;cursor:pointer}
+.tab.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.result-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+footer{max-width:960px;margin:0 auto;padding:24px 20px 40px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 18px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:50}
+.toast.show{opacity:1}
+@media(max-width:640px){nav{display:none}header{padding-top:20px}.card{padding:18px}.grid{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">Shade Match<span>A beauty colour companion</span></div>
+  <nav><a href="#finder">Finder</a><a href="#lipstick">Lipstick</a><a href="#combos">Blush &amp; Eyeshadow</a><a href="#outfit">Outfit</a><a href="#saved">Saved</a></nav>
+</header>
+
+<div class="hero">
+  <h1>Find the colours that love you back.</h1>
+  <p>Tell Shade Match your skin tone and undertone. Get lipstick shades that suit you, blush and eyeshadow combinations that work together, and outfit colours that match — then save the palettes you love.</p>
+  <div class="meta"><span class="pill">Lipstick finder</span><span class="pill">Blush + eyeshadow</span><span class="pill">Outfit matching</span><span class="pill">Save palettes</span></div>
+</div>
+
+<main>
+  <!-- FINDER -->
+  <section id="finder">
+    <div class="card">
+      <h2>Your match</h2>
+      <p class="sub">Pick your skin tone and undertone. Everything below updates instantly.</p>
+      <label>Skin tone</label>
+      <div class="chips" id="toneChips"></div>
+      <label>Undertone</label>
+      <div class="chips" id="undertoneChips"></div>
+      <label>Occasion</label>
+      <div class="chips" id="occasionChips"></div>
+      <button class="btn" onclick="applyMatch()">Show my shades →</button>
+      <button class="btn ghost" onclick="resetMatch()">Reset</button>
+      <p class="sub" style="margin:12px 0 0" id="matchSummary"></p>
+    </div>
+  </section>
+
+  <!-- LIPSTICK -->
+  <section id="lipstick">
+    <div class="result-head"><div><h2>Lipstick shades for you</h2><p class="sub" id="lipSub">Tap ♥ on any shade to save it to your palettes.</p></div>
+    <div class="tabs" id="finishTabs"><button class="tab active" data-f="All">All finishes</button><button class="tab" data-f="Matte">Matte</button><button class="tab" data-f="Satin">Satin</button><button class="tab" data-f="Gloss">Gloss</button></div></div>
+    <div class="grid" id="lipGrid"></div>
+  </section>
+
+  <!-- COMBOS -->
+  <section id="combos">
+    <h2>Blush &amp; eyeshadow combinations</h2>
+    <p class="sub">Each combination is built to work together — blush, eyeshadow and a lipstick to pair it with.</p>
+    <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(260px,1fr))" id="comboGrid"></div>
+  </section>
+
+  <!-- OUTFIT -->
+  <section id="outfit">
+    <h2>Outfit colour matching</h2>
+    <p class="sub" id="outfitSub">Colours that harmonise with your undertone and your lipstick.</p>
+    <div class="card">
+      <label style="margin-top:0">Best outfit colours for you</label>
+      <div class="outfit" id="outfitBest"></div>
+      <label>Wear with your lipstick</label>
+      <div class="outfit" id="outfitLip"></div>
+      <label>Use sparingly</label>
+      <div class="outfit" id="outfitAvoid"></div>
+    </div>
+  </section>
+
+  <!-- SAVED -->
+  <section id="saved">
+    <div class="result-head"><div><h2>Your saved palettes</h2><p class="sub">Saved on this device. Tap a palette to copy its colours.</p></div><button class="btn ghost small" onclick="clearSaved()">Clear all</button></div>
+    <div id="savedList"></div>
+  </section>
+
+  <!-- ALL SHADES -->
+  <section>
+    <h2>Browse all shades</h2>
+    <p class="sub">Every lipstick in Shade Match, whatever your tone.</p>
+    <div class="grid" id="allGrid"></div>
+  </section>
+</main>
+
+<footer>Shade Match · Minimalist, professional colour guidance. Shades are suggestions — try before you buy, and trust what you love on you.</footer>
+<div class="toast" id="toast">Saved to your palettes</div>
+
+<script>
+const TONES=["Fair","Light","Medium","Tan","Deep"];
+const UNDERTONES=["Cool","Warm","Neutral"];
+const OCCASIONS=["Everyday","Work","Evening","Wedding / Party"];
+let tone="Medium", undertone="Neutral", occasion="Everyday", finish="All";
+
+const LIPSTICKS=[
+{name:"Classic Red",hex:"#B01E28",finish:"Matte",tones:["Fair","Light","Medium","Tan","Deep"],under:["Cool","Neutral"],note:"Blue-red · suits everyone"},
+{name:"Soft Rose",hex:"#C47A8A",finish:"Satin",tones:["Fair","Light","Medium"],under:["Cool","Neutral"],note:"Everyday pink"},
+{name:"Mauve Whisper",hex:"#9B6B7A",finish:"Matte",tones:["Fair","Light","Medium","Tan"],under:["Cool","Neutral"],note:"Muted mauve"},
+{name:"Berry Wine",hex:"#7A2E3D",finish:"Matte",tones:["Light","Medium","Tan","Deep"],under:["Cool","Neutral"],note:"Deep berry"},
+{name:"Dusty Pink",hex:"#D08A96",finish:"Gloss",tones:["Fair","Light","Medium"],under:["Cool","Warm","Neutral"],note:"Soft, sheer"},
+{name:"Plum Noir",hex:"#5E2433",finish:"Matte",tones:["Medium","Tan","Deep"],under:["Cool"],note:"Evening drama"},
+{name:"Terracotta",hex:"#B65A3C",finish:"Satin",tones:["Light","Medium","Tan","Deep"],under:["Warm","Neutral"],note:"Warm earthy"},
+{name:"Warm Nude",hex:"#B07A5E",finish:"Satin",tones:["Light","Medium","Tan"],under:["Warm","Neutral"],note:"Your-lips-but-better"},
+{name:"Coral Glow",hex:"#E0705A",finish:"Gloss",tones:["Fair","Light","Medium","Tan"],under:["Warm"],note:"Fresh coral"},
+{name:"Brick Rose",hex:"#A84A3A",finish:"Matte",tones:["Medium","Tan","Deep"],under:["Warm"],note:"Rich brick"},
+{name:"Honey Brown",hex:"#8A5A3B",finish:"Matte",tones:["Tan","Deep"],under:["Warm","Neutral"],note:"Deep warm brown"},
+{name:"Peach Nude",hex:"#D99A7A",finish:"Satin",tones:["Fair","Light","Medium"],under:["Warm","Neutral"],note:"Soft peach"},
+{name:"Copper Spice",hex:"#9C4A2F",finish:"Matte",tones:["Medium","Tan","Deep"],under:["Warm"],note:"Spiced copper"},
+{name:"Cherry Pop",hex:"#C62B3A",finish:"Gloss",tones:["Fair","Light","Medium","Tan"],under:["Warm","Cool","Neutral"],note:"Bright cherry"},
+{name:"Nude Taupe",hex:"#A98A7A",finish:"Matte",tones:["Fair","Light","Medium","Tan","Deep"],under:["Neutral"],note:"Universal nude"},
+{name:"Rosewood",hex:"#8E4A52",finish:"Satin",tones:["Fair","Light","Medium","Tan","Deep"],under:["Neutral","Cool"],note:"Classic rosewood"},
+{name:"Mocha",hex:"#6E3F2E",finish:"Matte",tones:["Medium","Tan","Deep"],under:["Warm","Neutral"],note:"Deep mocha"},
+{name:"Pink Blush",hex:"#E59AA8",finish:"Gloss",tones:["Fair","Light"],under:["Cool","Neutral"],note:"Light pink gloss"},
+];
+
+const COMBOS=[
+{title:"Soft Day",blush:"#E8A0A8",blushName:"Rose blush",eye1:"#D9C7B8",eye2:"#B08A7A",eye3:"#6B4A3A",lip:"Soft Rose",for:["Fair","Light","Medium"],under:["Cool","Neutral"],note:"Fresh, natural daytime look."},
+{title:"Warm Glow",blush:"#E88A6A",blushName:"Peach blush",eye1:"#E8C9A0",eye2:"#C47A4A",eye3:"#7A4A2E",lip:"Terracotta",for:["Light","Medium","Tan"],under:["Warm"],note:"Golden warmth, sunlit skin."},
+{title:"Evening Berry",blush:"#B85A6A",blushName:"Berry blush",eye1:"#C9B8C9",eye2:"#8A5A7A",eye3:"#3A2A3A",lip:"Berry Wine",for:["Light","Medium","Tan","Deep"],under:["Cool","Neutral"],note:"Smoky plum for evenings."},
+{title:"Golden Hour",blush:"#D98A5A",blushName:"Coral blush",eye1:"#F0D9A8",eye2:"#D9A05A",eye3:"#5A3A2A",lip:"Copper Spice",for:["Medium","Tan","Deep"],under:["Warm"],note:"Bronze and gold, party-ready."},
+{title:"Clean Minimal",blush:"#D9A0A0",blushName:"Nude blush",eye1:"#E8DDD5",eye2:"#B8A89A",eye3:"#4A3A32",lip:"Nude Taupe",for:["Fair","Light","Medium","Tan","Deep"],under:["Neutral","Cool","Warm"],note:"No-makeup makeup, work-ready."},
+{title:"Bold Night",blush:"#A84A5A",blushName:"Deep rose blush",eye1:"#D9C9B8",eye2:"#6A4A5A",eye3:"#1A1A1A",lip:"Plum Noir",for:["Medium","Tan","Deep"],under:["Cool"],note:"High contrast, after dark."},
+];
+
+const OUTFITS={
+Cool:{best:[["Navy","#1F2A44","Classic, cool"],["Emerald","#14624A","Rich jewel"],["Charcoal","#3A3A3A","Sharp neutral"],["Burgundy","#6E2434","Deep & elegant"],["Silver Grey","#B8BCC0","Soft cool"]],avoid:[["Mustard","#D9A441","Can clash with cool undertones"],["Orange","#E67E22","Too warm"]]},
+Warm:{best:[["Olive","#6B7040","Earthy warm"],["Camel","#C19A6B","Soft warm neutral"],["Terracotta","#B65A3C","Warm & rich"],["Cream","#F2E8D5","Gentle light"],["Mustard","#D9A441","Golden warmth"]],avoid:[["Icy Blue","#A8C8E8","Too cool"],["Silver Grey","#B8BCC0","Can wash you out"]]},
+Neutral:{best:[["Black","#1A1A1A","Always works"],["White","#FFFFFF","Clean & crisp"],["Taupe","#A89A8A","Soft neutral"],["Dusty Blue","#7A9AB0","Muted cool-warm"],["Sage","#9AAF8A","Calm green"]],avoid:[["Neon Pink","#FF6EC7","Overpowers"],["Bright Orange","#FF7A1A","Too loud"]]},
+};
+
+function chips(el, items, current, set){
+  document.getElementById(el).innerHTML = items.map(v=>`<button class="chip ${v===current?'active':''}" onclick="${set}('${v}')">${v}</button>`).join("");
+}
+window.setTone=t=>{tone=t;renderChips();};
+window.setUnder=u=>{undertone=u;renderChips();};
+window.setOcc=o=>{occasion=o;renderChips();};
+function renderChips(){
+  chips("toneChips",TONES,tone,"setTone");
+  chips("undertoneChips",UNDERTONES,undertone,"setUnder");
+  chips("occasionChips",OCCASIONS,occasion,"setOcc");
+}
+function matchedLip(){
+  let list=LIPSTICKS.filter(l=>l.tones.includes(tone)&&l.under.includes(undertone));
+  if(finish!=="All") list=list.filter(l=>l.finish===finish);
+  if(occasion==="Evening"||occasion==="Wedding / Party") list=list.filter(l=>["Matte","Satin"].includes(l.finish));
+  return list.length?list:LIPSTICKS.filter(l=>l.tones.includes(tone));
+}
+function cardHTML(l){
+  return `<button class="swatch-card" onclick="savePalette('Lipstick','${l.name}',['${l.hex}'])">
+    <div class="swatch" style="background:${l.hex}"><span class="save" title="Save">♡</span></div>
+    <div class="body"><div class="name">${l.name}</div><div class="detail">${l.finish} · ${l.note}</div><div class="hex">${l.hex}</div></div></button>`;
+}
+function render(){
+  renderChips();
+  document.getElementById("matchSummary").textContent=`Your match: ${tone} skin · ${undertone} undertone · ${occasion}.`;
+  document.getElementById("lipSub").textContent=`${matchedLip().length} shades for ${tone} skin, ${undertone} undertone — tap ♥ to save.`;
+  document.getElementById("lipGrid").innerHTML=matchedLip().map(cardHTML).join("");
+  document.getElementById("allGrid").innerHTML=LIPSTICKS.map(cardHTML).join("");
+  const combos=COMBOS.filter(c=>c.for.includes(tone)&&c.under.includes(undertone));
+  const show=combos.length?combos:COMBOS.slice(0,3);
+  document.getElementById("comboGrid").innerHTML=show.map(c=>`<div class="combo"><h3>${c.title}</h3><p>${c.note}</p>
+    <div class="dots"><span class="dot lg" style="background:${c.blush}" title="${c.blushName}"></span><span class="dot" style="background:${c.eye1}"></span><span class="dot" style="background:${c.eye2}"></span><span class="dot" style="background:${c.eye3}"></span></div>
+    <div style="font-size:12px;color:var(--muted);margin-top:10px">Blush: ${c.blushName} · Eyes: light → deep · Lip: ${c.lip}</div>
+    <div class="row"><span class="tag">${c.blushName}</span><button class="btn small" onclick="savePalette('Combo','${c.title}',['${c.blush}','${c.eye1}','${c.eye2}','${c.eye3}'])">♡ Save combo</button></div></div>`).join("");
+  const o=OUTFITS[undertone];
+  document.getElementById("outfitSub").textContent=`Best for ${undertone} undertones — and what pairs with your lipstick.`;
+  document.getElementById("outfitBest").innerHTML=o.best.map(x=>`<div class="outfit-item"><div class="sw" style="background:${x[1]}"></div><div>${x[0]}<small>${x[2]} · ${x[1]}</small></div></div>`).join("");
+  const lip=matchedLip()[0];
+  const lipOut=o.best.slice(0,3);
+  document.getElementById("outfitLip").innerHTML=lip?`<div class="outfit-item"><div class="sw" style="background:${lip.hex}"></div><div>${lip.name}<small>Your lipstick · ${lip.hex}</small></div></div>`+lipOut.map(x=>`<div class="outfit-item"><div class="sw" style="background:${x[1]}"></div><div>${x[0]}<small>Pairs with ${lip.name}</small></div></div>`).join(""):"";
+  document.getElementById("outfitAvoid").innerHTML=o.avoid.map(x=>`<div class="outfit-item"><div class="sw" style="background:${x[1]}"></div><div>${x[0]}<small>${x[2]}</small></div></div>`).join("");
+  renderSaved();
+}
+function getSaved(){try{return JSON.parse(localStorage.getItem("shadematch-palettes")||"[]")}catch(e){return[]}}
+function renderSaved(){
+  const s=getSaved();
+  document.getElementById("savedList").innerHTML=s.length?s.map((p,i)=>`<div class="saved-item"><div class="dots">${p.hexes.map(h=>`<span class="dot" style="background:${h}" title="${h}"></span>`).join("")}</div><div style="flex:1"><b>${p.name}</b><span>${p.type} · ${p.hexes.join(" · ")}</span></div><button class="btn ghost small" onclick="copyPalette(${i})">Copy</button><button class="btn ghost small" onclick="removePalette(${i})">Remove</button></div>`).join(""):`<p class="empty">No saved palettes yet. Tap ♡ on any lipstick or combo above to save it here.</p>`;
+}
+window.savePalette=(type,name,hexes)=>{
+  const s=getSaved(); s.unshift({type,name,hexes,date:Date.now()});
+  localStorage.setItem("shadematch-palettes",JSON.stringify(s.slice(0,30)));
+  renderSaved(); toast("Saved to your palettes");
+};
+window.removePalette=i=>{const s=getSaved();s.splice(i,1);localStorage.setItem("shadematch-palettes",JSON.stringify(s));renderSaved();};
+window.clearSaved=()=>{if(confirm("Clear all saved palettes?")){localStorage.removeItem("shadematch-palettes");renderSaved();}};
+window.copyPalette=i=>{const p=getSaved()[i];navigator.clipboard&&navigator.clipboard.writeText(p.name+": "+p.hexes.join(", "));toast("Copied: "+p.hexes.join(", "));};
+window.applyMatch=()=>{render();document.getElementById("lipstick").scrollIntoView({behavior:"smooth"});};
+window.resetMatch=()=>{tone="Medium";undertone="Neutral";occasion="Everyday";render();};
+let toastT;
+function toast(m){const t=document.getElementById("toast");t.textContent=m;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("show"),2200);}
+document.querySelectorAll("#finishTabs .tab").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll("#finishTabs .tab").forEach(x=>x.classList.remove("active"));b.classList.add("active");finish=b.dataset.f;render();
+}));
+render();
+if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{});}
+</script>
+</body>
+</html>
