@@ -191,9 +191,9 @@ Neutral:{best:[["Black","#1A1A1A","Always works"],["White","#FFFFFF","Clean & cr
 function chips(el, items, current, set){
   document.getElementById(el).innerHTML = items.map(v=>`<button class="chip ${v===current?'active':''}" onclick="${set}('${v}')">${v}</button>`).join("");
 }
-window.setTone=t=>{tone=t;renderChips();};
-window.setUnder=u=>{undertone=u;renderChips();};
-window.setOcc=o=>{occasion=o;renderChips();};
+window.setTone=t=>{tone=t;render();};
+window.setUnder=u=>{undertone=u;render();};
+window.setOcc=o=>{occasion=o;render();};
 function renderChips(){
   chips("toneChips",TONES,tone,"setTone");
   chips("undertoneChips",UNDERTONES,undertone,"setUnder");
